@@ -27,7 +27,7 @@ import Hylograph.Internal.Element.Types (ElementType(..))
 
 -- Coordinator and Consumers
 import Hylograph.Transition.Coordinator (Coordinator, Milliseconds, TickResult(..), create, register, start) as C
-import Hylograph.Transition.Consumers (simulationConsumer)
+import Hylograph.Simulation.Consumers (simulationConsumer)
 
 -- Force simulation with declarative setup (D3 engine)
 import Hylograph.ForceEngine.Simulation as Sim

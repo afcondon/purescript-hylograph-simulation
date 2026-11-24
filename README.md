@@ -296,6 +296,10 @@ alpha is zero once it has cooled below `alphaMin` on both.
 - `Hylograph.ForceEngine.Core` - Force recipes and handles, the tick's parts, dragging
 - `Hylograph.ForceEngine.WASM` - WASM engine integration
 
+- `Hylograph.Simulation.Consumers` - `simulationConsumer`: a simulation as something `hylograph-transitions`' Coordinator can tick
+
+**Changed in 2.0.0:** `Hylograph.Transition.Consumers` is no longer in this package. `transitionConsumer` and `transitionGroupConsumer` are in `hylograph-transitions` (0.1.1 and later) under the same module name, so an import of them is unchanged; `simulationConsumer` is now imported from `Hylograph.Simulation.Consumers`.
+
 ## Tests
 
 ```bash

@@ -15,7 +15,8 @@ import Effect.Class (liftEffect)
 import Effect.Console (log)
 import Effect.Ref as Ref
 import Hylograph.Transition.Coordinator (Coordinator, Milliseconds, TickResult(..), create, register, start) as C
-import Hylograph.Transition.Consumers (transitionConsumer, transitionGroupConsumer, simulationConsumer)
+import Hylograph.Simulation.Consumers (simulationConsumer)
+import Hylograph.Transition.Consumers (transitionConsumer, transitionGroupConsumer)
 import Hylograph.Transition.Engine as E
 import Hylograph.Transition.Easing (EasingType(..))
 import Hylograph.Transition.Tick (lerp)
