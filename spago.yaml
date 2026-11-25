@@ -5,9 +5,7 @@ workspace:
     # Published after package set 80.8.0 was cut.
     hylograph-forces: "0.1.0"
     hylograph-selection: "0.6.0"
-    # 0.1.1 (the transition consumers) is not published yet: by path until it is.
-    hylograph-transitions:
-      path: ../purescript-hylograph-transitions
+    hylograph-transitions: "0.1.1"
 
 package:
   name: hylograph-simulation
