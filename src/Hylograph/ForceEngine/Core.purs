@@ -69,7 +69,7 @@ import Prelude
 
 import Data.Either (Either(..))
 import Data.Traversable (for_)
-import Effect (Effect)
+import Effect (Effect, foreachE)
 import Hylograph.ForceEngine.Types (ManyBodyConfig, CollideConfig, LinkConfig, CenterConfig, ForceXConfig, ForceYConfig, RadialConfig)
 import Hylograph.Forces as Pure
 import Hylograph.Forces.Group (ungrouped)
@@ -338,7 +338,7 @@ stopAnimation cancel = cancel
 -- | hylograph-selection, attached to each element.
 attachDragWithReheat :: Array Element -> Effect Unit -> Effect Unit
 attachDragWithReheat elements reheat =
-  for_ elements \element -> void $ Pointer.attachSimulationDrag element reheat
+  foreachE elements \element -> void $ Pointer.attachSimulationDrag element reheat
 
 foreign import attachGroupDragWithReheat_ :: Array Element -> String -> Effect Unit -> Effect Unit
 

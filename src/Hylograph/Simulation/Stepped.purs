@@ -64,7 +64,7 @@ import Data.Foldable (for_)
 import Data.Maybe (Maybe(..))
 import Data.Nullable (notNull, null)
 import Data.Tuple (Tuple(..))
-import Effect (Effect)
+import Effect (Effect, foreachE)
 import Effect.Aff (Aff)
 import Effect.Exception (throw)
 import Effect.Ref as Ref
@@ -243,10 +243,14 @@ pinById id at nodes =
     Nothing -> runEffectFn3 writePin node null null
 
 -- | The pins of the records last handed out, onto the engine's own.
+-- |
+-- | `foreachE`, not `for_`: once per node, and `for_` over an array in
+-- | `Effect` nests a bind per element, which overflowed the stack at
+-- | 10,000 nodes. The same goes for the ticks of `advance`.
 carryPins :: forall row. Array (SimulationNode row) -> Array (SimulationNode row) -> Effect Unit
 carryPins handed own =
   when (Array.length handed == Array.length own) do
-    for_ (Array.zip handed own) \(Tuple from to) ->
+    foreachE (Array.zip handed own) \(Tuple from to) ->
       runEffectFn3 writePin to from.fx from.fy
 
 createDefault
@@ -301,7 +305,7 @@ createDefault firstSetup firstNodes firstLinks = do
         if count <= 0 then Ref.read handed
         else do
           own <- pinsIn
-          for_ (Array.range 1 count) \_ -> oneTick own
+          foreachE (Array.range 1 count) \_ -> oneTick own
           handOut
     , nodes: Ref.read handed
     , links: Default.getLinks simulation
@@ -408,7 +412,7 @@ createRust firstSetup firstNodes firstLinks = do
         if count <= 0 then handOut
         else do
           simulation <- Ref.read held
-          for_ (Array.range 1 count) \_ -> oneTick simulation
+          foreachE (Array.range 1 count) \_ -> void (oneTick simulation)
           handOut
     , nodes: handOut
     , links: Ref.read kept
