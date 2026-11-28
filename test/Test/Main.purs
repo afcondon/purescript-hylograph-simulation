@@ -8,6 +8,7 @@ import Test.Transition.TickSpec as TickSpec
 import Test.Scene.RulesSpec as RulesSpec
 import Test.Config.ForceSpec as ForceSpec
 import Test.ForceEngine.LinksSpec as LinksSpec
+import Test.ForceEngine.AlphaThresholdSpec as AlphaThresholdSpec
 import Test.Simulation.SteppedScaleSpec as SteppedScaleSpec
 
 main :: Effect Unit
@@ -28,6 +29,9 @@ main = do
 
   log "\n=== ForceEngine/Links Tests ==="
   LinksSpec.runTests
+
+  log "\n=== ForceEngine/Simulation alpha thresholds ==="
+  AlphaThresholdSpec.runTests
 
   log "\n=== Simulation/Stepped at scale ==="
   SteppedScaleSpec.runTests

@@ -156,7 +156,7 @@ type Simulation row linkRow =
   , forces :: Ref (Map String (Core.ForceHandle row))
   , random :: Core.RandomSource  -- separates coincident nodes; seeded, one per simulation
   , alpha :: Ref Number
-  , prevAlpha :: Ref Number  -- For alpha threshold detection
+  , prevAlpha :: Ref Number  -- alpha before the latest tick
   , config :: SimConfig  -- as the simulation was created
   , settings :: Ref SimConfig  -- as it runs now: `applySetup` replaces these with the setup's params
   , running :: Ref Boolean
@@ -422,7 +422,6 @@ tick sim = do
   nodes <- Ref.read sim.nodes
   forces <- Ref.read sim.forces
   alpha <- Ref.read sim.alpha
-  prevAlpha <- Ref.read sim.prevAlpha
   settings <- Ref.read sim.settings
 
   -- Apply all forces, in order of their names
@@ -438,7 +437,7 @@ tick sim = do
   -- Decay alpha
   let newAlpha = Core.decayAlpha alpha settings.alphaMin settings.alphaDecay settings.alphaTarget
   Ref.write newAlpha sim.alpha
-  Ref.write alpha sim.prevAlpha  -- Store current as previous for next tick
+  Ref.write alpha sim.prevAlpha
 
   -- Call legacy tick callback
   legacyCallback <- Ref.read sim.tickCallback
@@ -447,8 +446,8 @@ tick sim = do
   -- Call new tick callback (if callbacks are configured)
   invokeTickCallback sim
 
-  -- Check for alpha threshold crossings
-  checkAlphaThresholds prevAlpha newAlpha sim
+  -- Report the thresholds this tick crossed
+  checkAlphaThresholds alpha newAlpha sim
 
   pure newAlpha
 
@@ -526,18 +525,18 @@ invokeTickCallback sim = case sim.callbacks of
 -- | Check if alpha crossed any thresholds and invoke callback
 -- | Thresholds: 0.5, 0.1, 0.01
 checkAlphaThresholds :: forall row linkRow.
-  Number  -- ^ Previous alpha
-  -> Number  -- ^ New alpha
+  Number  -- ^ Alpha before the tick
+  -> Number  -- ^ Alpha after it
   -> Simulation row linkRow
   -> Effect Unit
-checkAlphaThresholds prevAlpha newAlpha sim = case sim.callbacks of
+checkAlphaThresholds before after sim = case sim.callbacks of
   Nothing -> pure unit
   Just cbs -> do
     -- Check each threshold
     for_ alphaThresholds \threshold ->
-      when (crossedThreshold prevAlpha newAlpha threshold) do
+      when (crossedThreshold before after threshold) do
         callback <- Ref.read cbs.onAlphaThreshold
-        callback newAlpha
+        callback after
   where
   alphaThresholds = [0.5, 0.1, 0.01]
   crossedThreshold prev new thresh = prev > thresh && new <= thresh
