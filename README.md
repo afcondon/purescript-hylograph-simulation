@@ -300,6 +300,8 @@ alpha is zero once it has cooled below `alphaMin` on both.
 
 **Changed in 2.0.0:** `Hylograph.Transition.Consumers` is no longer in this package. `transitionConsumer` and `transitionGroupConsumer` are in `hylograph-transitions` (0.1.1 and later) under the same module name, so an import of them is unchanged; `simulationConsumer` is now imported from `Hylograph.Simulation.Consumers`.
 
+**Fixed in 2.0.2:** the default engine's `onAlphaDecay` callback reports each threshold (0.5, 0.1, 0.01) once, on the tick that crosses it. Before, `tick` compared the new alpha with the alpha from two ticks back, so each threshold was reported on two ticks in a row.
+
 ## Tests
 
 ```bash

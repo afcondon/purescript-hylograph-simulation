@@ -11,7 +11,7 @@ package:
   name: hylograph-simulation
   description: Force-directed graph simulation in PureScript, with an optional Rust/WASM kernel
   publish:
-    version: 2.0.1
+    version: 2.0.2
     license: MIT
     location:
       githubOwner: afcondon
