@@ -39,7 +39,8 @@
 -- |
 -- | ## Framework Integration
 -- |
--- | **Halogen**: Use `toHalogenEmitter` from `Hylograph.Simulation.Halogen`
+-- | **Halogen**: Use `toHalogenEmitter` from `Hylograph.ForceEngine.Halogen`,
+-- | in the separate package `hylograph-simulation-halogen`
 -- | **React**: Use `subscribe` in a `useEffect` hook with cleanup
 -- | **Vanilla**: Just call `subscribe` directly
 module Hylograph.Simulation

@@ -36,7 +36,7 @@ module Hylograph.ForceEngine
   , module Links
   ) where
 
--- Note: Halogen integration is in a separate package: psd3-simulation-halogen
+-- Note: Halogen integration is in a separate package: hylograph-simulation-halogen
 -- Import Hylograph.ForceEngine.Halogen from that package for subscribeToSimulation
 
 import Hylograph.ForceEngine.Types
